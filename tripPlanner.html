@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<head>
+	
+</head>
+
+
+<body>
+	<h1>Trip Planner</h1>
+	<p>Welcome to trip planner, get to know all about where youre going before you reach your destination</p>
+	<label>Current Location</label>
+	<input id ="Current Location" placeholder="e.g Nairobi"></input>
+	<label>Destination</label>
+	<input id = "Destination" placeholder="e.g London"></input>
+	<label>Departure time</label>
+	<input id = "Departure Time" placeholder="e.g midnight,8:00pm"></input>
+	<button onclick="trigger()">Plan Trip!</button>
+</body>
+
+<script>
+	function trigger()
+	{
+		console.log("Button clicked!")
+		let input1 = document.getElementById("Current Location")
+		let input2 = document.getElementById("Destination")
+		let input3 = document.getElementById("Departure Time")
+
+		console.log(input1.value)
+		console.log(input2.value)
+		console.log(input3.value)
+
+		let currentLoc = input1.value
+		let dest = input2.value
+		let depTime = input3.value
+
+		let query = `
+			Give me facts about ${dest} like the general current weather, places to visit while there
+			Give me the possible arrival time for ${dest}
+			I am departing from ${currentLoc} at ${depTime}
+		`  
+		console.log(query)
+		getFact(query)
+	}
+
+async function getFact(query)
+{
+	let link = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+
+	let apiKey = "AIzaSyBFZSgrGvcEVqBXMSGW2l3n5LV114OQqgE"
+	let response = await fetch(link,{
+		"method":"post",
+		"headers":{
+			"x-goog-api-key":apiKey,
+			"Content-type":"application/json"
+		},
+		"body":JSON.stringify({
+			contents:[{
+				parts:[{text:"what's the distance from earth to jupiter?"}]
+			},
+		],
+		})
+	})
+	console.log(await response.json())
+}
+
+</script>
+
+</html>
